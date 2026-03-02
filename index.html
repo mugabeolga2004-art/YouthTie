@@ -1,76 +1,193 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <title>YouthTie</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <style>
-    body {
-      font-family: Arial, sans-serif;
-      margin: 0;
-      background: #f4f6ff;
-      text-align: center;
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>YouthTie | Your Health. Your Privacy. Your Power.</title>
 
-    h1 {
-      margin-top: 80px;
-      font-size: 40px;
-    }
+<style>
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(135deg, #eef2ff, #ffffff);
+  color: #1f2937;
+}
 
-    .card {
-      background: white;
-      margin: 30px auto;
-      padding: 20px;
-      width: 90%;
-      max-width: 500px;
-      border-radius: 15px;
-      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
-    }
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 40px;
+  background: white;
+  box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+  position: sticky;
+  top: 0;
+}
 
-    input, textarea {
-      width: 90%;
-      padding: 10px;
-      margin: 8px 0;
-    }
+nav h2 {
+  margin: 0;
+  font-size: 22px;
+}
 
-    button {
-      padding: 10px 20px;
-      border: none;
-      border-radius: 20px;
-      background: #6366f1;
-      color: white;
-      cursor: pointer;
-    }
-  </style>
+.nav-buttons button {
+  margin-left: 10px;
+  padding: 8px 14px;
+  border-radius: 20px;
+  border: none;
+  cursor: pointer;
+}
+
+.lang-btn {
+  background: #6366f1;
+  color: white;
+}
+
+.hero {
+  text-align: center;
+  padding: 90px 20px 60px;
+}
+
+.hero h1 {
+  font-size: 42px;
+  margin-bottom: 10px;
+}
+
+.hero p {
+  font-size: 18px;
+  color: #4b5563;
+}
+
+.section {
+  max-width: 900px;
+  margin: auto;
+  padding: 40px 20px;
+}
+
+.card {
+  background: white;
+  padding: 25px;
+  margin-bottom: 25px;
+  border-radius: 18px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+}
+
+.card h3 {
+  margin-top: 0;
+}
+
+input, textarea {
+  width: 100%;
+  padding: 12px;
+  margin: 8px 0;
+  border-radius: 10px;
+  border: 1px solid #ddd;
+  font-size: 14px;
+}
+
+button.primary {
+  background: #6366f1;
+  color: white;
+  padding: 12px;
+  border: none;
+  border-radius: 25px;
+  cursor: pointer;
+  width: 100%;
+}
+
+.chat-box {
+  height: 120px;
+  background: #f9fafb;
+  padding: 10px;
+  border-radius: 10px;
+  overflow-y: auto;
+  margin-bottom: 10px;
+  font-size: 14px;
+}
+
+footer {
+  text-align: center;
+  padding: 30px;
+  color: #6b7280;
+  font-size: 14px;
+}
+</style>
 </head>
 
 <body>
 
-<h1>YouthTie</h1>
-<p>Your Health. Your Privacy. Your Power.</p>
+<nav>
+  <h2>YouthTie</h2>
+  <div class="nav-buttons">
+    <button class="lang-btn" onclick="setLanguage('en')">English</button>
+    <button class="lang-btn" onclick="setLanguage('rw')">Kinyarwanda</button>
+  </div>
+</nav>
 
-<div class="card">
-  <h3>Login (Alias Allowed)</h3>
-  <input placeholder="Alias username">
-  <input type="password" placeholder="Password">
-  <br>
-  <button>Login Securely</button>
+<div class="hero">
+  <h1 id="title">Your Health. Your Privacy. Your Power.</h1>
+  <p>Confidential SRHR support for young people in Kigali.</p>
 </div>
 
-<div class="card">
-  <h3>Book Appointment</h3>
-  <input placeholder="Service needed">
-  <input type="date">
-  <br>
-  <button>Book Confidentially</button>
+<div class="section">
+
+  <div class="card">
+    <h3 id="loginTitle">Login (Alias Allowed)</h3>
+    <input type="text" placeholder="Alias username">
+    <input type="password" placeholder="Password">
+    <button class="primary">Login Securely</button>
+  </div>
+
+  <div class="card">
+    <h3 id="bookingTitle">Book Appointment</h3>
+    <input type="text" placeholder="Service needed">
+    <input type="date">
+    <button class="primary">Book Confidentially</button>
+  </div>
+
+  <div class="card">
+    <h3 id="chatTitle">Private Chat</h3>
+    <div class="chat-box">
+      <p><strong>Counselor:</strong> Hello 👋 How can I support you today?</p>
+    </div>
+    <textarea placeholder="Type your message..."></textarea>
+    <button class="primary">Send Securely</button>
+  </div>
+
 </div>
 
-<div class="card">
-  <h3>Private Chat</h3>
-  <textarea placeholder="Type your message..."></textarea>
-  <br>
-  <button>Send Securely</button>
-</div>
+<footer>
+© 2026 YouthTie — Kigali, Rwanda
+</footer>
+
+<script>
+function setLanguage(lang) {
+  if (lang === "rw") {
+    document.getElementById("title").innerText =
+    "Ubuzima Bwawe. Ibanga Ryawe. Imbaraga Zawe.";
+
+    document.getElementById("loginTitle").innerText =
+    "Injira (Ushobora Gukoresha Izina Ritari Ryawe)";
+
+    document.getElementById("bookingTitle").innerText =
+    "Fata Itariki yo Kubonana";
+
+    document.getElementById("chatTitle").innerText =
+    "Ikiganiro Cyihariye";
+  } else {
+    document.getElementById("title").innerText =
+    "Your Health. Your Privacy. Your Power.";
+
+    document.getElementById("loginTitle").innerText =
+    "Login (Alias Allowed)";
+
+    document.getElementById("bookingTitle").innerText =
+    "Book Appointment";
+
+    document.getElementById("chatTitle").innerText =
+    "Private Chat";
+  }
+}
+</script>
 
 </body>
 </html>
